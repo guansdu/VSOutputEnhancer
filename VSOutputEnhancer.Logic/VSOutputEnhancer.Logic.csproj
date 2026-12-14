@@ -4,7 +4,7 @@
     <TargetFramework>net45</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="VSSDK.Text" Version="11.0.4" />
+    <PackageReference Include="VSSDK.Text" Version="12.0.4" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Themes/*.json" CopyToOutputDirectory="PreserveNewest" />

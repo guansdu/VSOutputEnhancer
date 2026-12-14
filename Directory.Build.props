@@ -12,7 +12,7 @@
     <AssemblyName>Balakin.$(MSBuildProjectName)</AssemblyName>
   </PropertyGroup>
   <PropertyGroup>
-    <AssemblyVersion>1.8.1</AssemblyVersion>
-    <FileVersion>1.8.1</FileVersion>
+    <AssemblyVersion>1.8.2</AssemblyVersion>
+    <FileVersion>1.8.2</FileVersion>
   </PropertyGroup>
 </Project>

@@ -9,7 +9,7 @@ namespace Balakin.VSOutputEnhancer.Logic.Tests.Classifiers.TestCases.DebugTraceM
     {
         public ISpanClassifier CreateClassifier()
         {
-            var parser = new DebugTraceMessageParser();
+            var parser = new DebugTraceMessageParser(() => new DebugOutputSettings());
             var classifier = new DebugTraceMessageClassifier(parser);
             return classifier;
         }

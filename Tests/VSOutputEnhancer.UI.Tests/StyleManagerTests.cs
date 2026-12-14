@@ -4,6 +4,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using Balakin.VSOutputEnhancer.Logic;
+using Balakin.VSOutputEnhancer.Logic.Classifiers.DebugTraceMessage;
+using System.Windows.Media;
 using FluentAssertions;
 using NSubstitute;
 using Xunit;
@@ -92,11 +94,39 @@ namespace Balakin.VSOutputEnhancer.UI.Tests.UnitTests
             style.Should().BeEquivalentTo(expectedResult);
         }
 
+        [Theory]
+        [InlineData(Theme.Light, "#FFD0A825", "#FFBF0606")]
+        [InlineData(Theme.Dark, "#FFE9D585", "#FFD85050")]
+        public void DebugColorOverridesCanBeCleared(Theme theme, string warning, string error)
+        {
+            var environment = Substitute.For<IEnvironmentService>();
+            environment.GetTheme().Returns(theme);
+            var options = new DebugOutputSettings(warningColor: unchecked((int)0xFF123456),
+                errorColor: unchecked((int)0xFFAB3456));
+            var manager = new StyleManager(environment, () => options);
+            manager.GetStyleForClassificationType(ClassificationType.DebugTraceWarning).ForegroundColor
+                .Should().Be(Color.FromRgb(0x12, 0x34, 0x56));
+            manager.GetStyleForClassificationType(ClassificationType.DebugTraceError).ForegroundColor
+                .Should().Be(Color.FromRgb(0xAB, 0x34, 0x56));
+            manager.GetThemeStyleForClassificationType(ClassificationType.DebugTraceWarning).ForegroundColor.ToString()
+                .Should().Be(warning);
+            manager.GetThemeStyleForClassificationType(ClassificationType.DebugTraceError).ForegroundColor.ToString()
+                .Should().Be(error);
+            manager.GetStyleForClassificationType(ClassificationType.BuildMessageError).ForegroundColor.ToString()
+                .Should().Be(error);
+
+            options = new DebugOutputSettings();
+            manager.GetStyleForClassificationType(ClassificationType.DebugTraceWarning).ForegroundColor.ToString()
+                .Should().Be(warning);
+            manager.GetStyleForClassificationType(ClassificationType.DebugTraceError).ForegroundColor.ToString()
+                .Should().Be(error);
+        }
+
         private IStyleManager CreateStyleManager(Theme theme)
         {
             var environmentService = Substitute.For<IEnvironmentService>();
             environmentService.GetTheme().Returns(theme);
-            var styleManager = new StyleManager(environmentService);
+            var styleManager = new StyleManager(environmentService, () => new DebugOutputSettings());
             return styleManager;
         }
     }

@@ -23,11 +23,13 @@ namespace Balakin.VSOutputEnhancer.Logic.Classifiers.DebugTraceMessage
 
         protected override void Fill(Match match, Span originalSpan)
         {
-            var warn = match.Groups["Warn"];
-            if (warn.Success)
+            var error = match.Groups["Error"];
+            var keyword = error.Success ? error : match.Groups["Warning"];
+            if (keyword.Success)
             {
-                Type = new ParsedValue<TraceEventType>(TraceEventType.Warning,
-                    new Span(originalSpan.Start + warn.Index, warn.Length));
+                var severity = error.Success ? TraceEventType.Error : TraceEventType.Warning;
+                Type = new ParsedValue<TraceEventType>(severity,
+                    new Span(originalSpan.Start + keyword.Index, keyword.Length));
             }
         }
 

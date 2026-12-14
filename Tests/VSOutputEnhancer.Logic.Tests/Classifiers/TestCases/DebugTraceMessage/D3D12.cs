@@ -48,7 +48,9 @@ namespace Balakin.VSOutputEnhancer.Logic.Tests.Classifiers.TestCases.DebugTraceM
     [ExcludeFromCodeCoverage]
     public class EmbeddedD3D12Warning : TestCaseBase
     {
-        public override String Input => "Log mentions D3D12 WARNING: example\r\n";
-        public override ProcessedParsedData ExpectedResult => null;
+        private const String Line = "Log mentions D3D12 WARNING: example";
+        public override String Input => Line + "\r\n";
+        public override ProcessedParsedData ExpectedResult =>
+            new ProcessedParsedData(new Span(0, Line.Length), ClassificationType.DebugTraceWarning);
     }
 }
