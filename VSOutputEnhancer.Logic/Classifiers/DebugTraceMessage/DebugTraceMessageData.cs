@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Text.RegularExpressions;
+using Microsoft.VisualStudio.Text;
 
 namespace Balakin.VSOutputEnhancer.Logic.Classifiers.DebugTraceMessage
 {
@@ -17,6 +19,16 @@ namespace Balakin.VSOutputEnhancer.Logic.Classifiers.DebugTraceMessage
             Id = id;
             Message = message;
             PrettyMessage = prettyMessage;
+        }
+
+        protected override void Fill(Match match, Span originalSpan)
+        {
+            var warn = match.Groups["Warn"];
+            if (warn.Success)
+            {
+                Type = new ParsedValue<TraceEventType>(TraceEventType.Warning,
+                    new Span(originalSpan.Start + warn.Index, warn.Length));
+            }
         }
 
         // This properties filled using reflection

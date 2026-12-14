@@ -13,6 +13,7 @@ For now it supports coloring of build/build order output:
 
 Debug output:
 * Trace error and warning messages
+* Lines beginning with `WARN`, `WARNING` or `ERROR`, with an optional `D3D12 ` prefix and an optional colon
 * "Exception thown" message
 
 ![Build output screenshot](https://cloud.githubusercontent.com/assets/3763386/11503856/4ab01b88-984b-11e5-8921-1ca7135235af.png)
